@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Grossi, Portfolio</title>
+<meta name="description" content="Andrea Grossi, menswear and denim designer. Portfolio: Diesel, Grossi, Weissestal, Balenciaga, Zara, Gas and more.">
+<meta property="og:title" content="Andrea Grossi, Portfolio">
+<meta property="og:description" content="Menswear and denim designer. Diesel, Grossi, Weissestal, Balenciaga, Zara, Gas and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andreagrossi-portfolio.netlify.app/">
+<meta property="og:image" content="https://andreagrossi-portfolio.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Plan: one full-screen cover per project like a film still, small fixed type, brand marks as titles, rows of wide tiles grouped by importance */
+:root{--dark:#0a0a0c;--ecru:#e8e2d5;--light:#eaeaea;--acc:#3E83F7;--m:4.37vw;--fs:14px}
+@media(min-width:1800px){:root{--fs:16px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--dark);color:#fff;font-family:"DM Sans",Helvetica,Arial,sans-serif;font-size:var(--fs);line-height:1.35;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lg{display:block;width:auto;max-width:100%}
+.nm{font-weight:500;text-transform:uppercase;line-height:1.05}
+</style>
+</head>
+<body>
+
+<style>
+header{position:absolute;top:0;left:0;right:0;z-index:20;height:3.4em;display:flex;align-items:center;padding:0 var(--m);background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0))}
+.logo{font-family:"DM Sans",Helvetica,Arial,sans-serif;font-weight:700;font-size:16px;letter-spacing:.06em;margin-right:2.6em;white-space:nowrap}
+nav{display:flex;gap:2.4em;text-transform:uppercase;color:#bdbdbd;font-family:"DM Sans",Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em}
+nav a,.right{color:rgba(255,255,255,.62)}nav a.on,nav a:hover{color:#fff}
+.right{font-family:"DM Sans",Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em}
+nav a:hover,nav a.on{color:#fff}
+.dd{position:relative}
+#ddb{white-space:nowrap}.dd .car{font-size:.75em;display:inline-block;transition:transform .2s}
+.ddm{position:absolute;top:100%;left:-1.1em;margin-top:.9em;min-width:0;width:max-content;font-size:13px;font-weight:400;letter-spacing:0;font-family:"DM Sans",Helvetica,Arial,sans-serif;line-height:1.35;padding:1.25em 1.4em 1.1em;background:rgba(12,12,16,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;columns:2;column-gap:3em;text-transform:none;color:#fff;z-index:30}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-1em;height:1em}
+.dd:hover .ddm,.dd.open .ddm{display:block}.ddm .grp{break-inside:avoid;margin-bottom:1.15em}.ddm .grp:last-child{margin-bottom:0}.dd:hover .car,.dd.open .car{transform:rotate(180deg)}
+.ddm .grp small{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8d8d95;margin-bottom:.45em}
+.ddm .grp a{display:flex;justify-content:space-between;gap:2em;padding:.18em 0;color:#e6e6e6;font-size:13px;white-space:nowrap}
+.ddm .grp a span{color:#7d7d85;font-size:11.5px}
+.ddm .grp a:hover,.ddm .grp a.cur{color:#fff}.ddm .grp a:hover b,.ddm .grp a.cur b{text-decoration:underline;text-underline-offset:3px}
+.ddm .grp b{font-weight:400}
+body.light .ddm{background:rgba(255,255,255,.97);color:#111}body.light .ddm .grp a{color:#222}
+@media(max-width:760px){nav{gap:1em;font-size:12px}.ddm{position:fixed;left:var(--m);right:var(--m);top:3.2em;min-width:0;columns:1;max-height:75vh;overflow:auto}header .right{display:none}.logo{margin-right:1.1em;font-size:1em}nav{gap:.9em;font-size:11px}.logo{font-size:13px}}
+.right{margin-left:auto;text-transform:uppercase;color:#bdbdbd}.right:hover{color:#fff}
+body.light header{background:none;color:#000}body.light nav,body.light .right{color:#777}body.light nav a:hover,body.light .right:hover{color:#000}
+</style>
+<header>
+  <a class="logo" href="#home">ANDREA GROSSI</a>
+  <nav><div class="dd" id="dd"><a href="#home" data-nav="project" id="ddb">Projects <span class="car">▾</span></a><div class="ddm" id="ddm"></div></div><a href="#cv" data-nav="cv">CV</a><a href="#about" data-nav="about">About</a><a href="#contacts" data-nav="contacts">Contacts</a></nav>
+  <a class="right" href="https://grossi.world" target="_blank" rel="noopener">grossi.com</a>
+</header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{position:relative;height:100vh;min-height:480px;overflow:hidden;background:#111;display:block}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,10,.88),rgba(5,5,10,0) 46%,rgba(5,5,10,.22))}
+.hero .ttl{position:absolute;z-index:2;top:6.6em;left:var(--m);font-size:1em}
+.hero .ttl .nm{font-size:2em}
+.hero .bot{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:4.2em;display:grid;grid-template-columns:17em minmax(0,44em);gap:0 1.6em;align-items:end}
+.by{font-size:.86em;text-transform:uppercase;line-height:1.2}.by b{font-weight:700}
+.syn{font-size:.93em;line-height:1.3}
+@media(max-width:760px){.hero .bot{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="view" id="v-home">
+  <a class="hero" id="home-hero" href="#diesel"></a>
+
+<style>
+.wall{background:var(--dark);padding:1.2em var(--m) 4em}
+.wall h4,.sec h4{font-size:.86em;font-weight:700;text-transform:uppercase;margin:1.6em 0 .6em}
+.row{display:grid;gap:3px}
+.r2{grid-template-columns:repeat(2,1fr)}.r3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:800px){.r2,.r3{grid-template-columns:1fr}}
+.tile{position:relative;display:block;overflow:hidden;background:#1b1b24;color:#fff;aspect-ratio:16/9}
+.tile>img{position:absolute;inset:0;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover>img{transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 50%)}
+.tile .t{position:absolute;z-index:2;left:1.1em;right:1.1em;bottom:.9em}
+.tile .nm{font-size:1.45em}
+.tile .lgw{margin-bottom:.45em}
+.tile .by{margin-top:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band{background:var(--ecru);color:#111;padding:1.2em var(--m) 2.2em}
+.band h4{font-size:.86em;font-weight:700;text-transform:uppercase;margin:.6em 0}
+#card{position:absolute;z-index:40;background:#fff;color:#111;box-shadow:0 10px 40px rgba(0,0,0,.45);display:none}
+#card .im{position:relative;aspect-ratio:16/9;overflow:hidden;background:#222;color:#fff}
+#card .im>img{position:absolute;inset:0;height:100%;object-fit:cover}
+#card .im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0) 60%)}
+#card .im>div{position:absolute;z-index:2;left:1.1em;bottom:.9em;right:1.1em}
+#card .nm{font-size:1.45em}#card .lgw{margin-bottom:.45em}
+#card .bd{padding:1.1em;font-size:.93em}
+#card .mt{margin-top:.8em;font-size:.85em;color:#777;text-transform:uppercase}
+</style>
+  <div class="band"><h4>Brand and collaboration</h4><div class="row r2" id="row0"></div></div>
+  <div class="wall" id="wall"></div>
+</section>
+<a id="card"></a>
+<div id="lb"><img alt=""><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><div class="n"></div></div>
+
+<style>
+.cvw{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4.2em 0 2.6em;position:relative}
+.cvw img{width:100%;max-height:calc(100vh - 6.8em);object-fit:contain;cursor:zoom-in}
+.cvd{position:absolute;right:var(--m);bottom:1em;font-size:.8em;font-weight:700;text-transform:uppercase;color:#fff}.cvd:hover{text-decoration:underline}
+.film .bot{grid-template-columns:17em minmax(0,40em);align-items:end}
+.film.whole{background:#0b0b0d}.film.whole>img{object-fit:contain;object-position:right center}.film.whole::after{background:linear-gradient(to top,rgba(5,5,10,.8),rgba(5,5,10,0) 30%)}
+@media(max-width:900px){.film.whole>img{object-fit:cover}}
+.film .lgw{margin-bottom:1.1em}
+.film .big .lg{width:100%;height:auto!important;max-height:11em;object-fit:contain;object-position:left bottom}
+.film .nm{font-size:1.7em;font-weight:700}
+.film .meta{line-height:1.3;font-size:.93em}.film .meta b{font-size:1.08em;font-weight:500}
+.film .gen{margin-top:.7em;color:#dedede;font-size:.86em}
+.film .chips{display:flex;gap:.5em;margin-top:.8em;flex-wrap:wrap}
+.film .chips span{border:1px solid rgba(255,255,255,.7);font-size:.7em;padding:.1em .5em;text-transform:uppercase}
+.film .rule{border-top:1px solid rgba(255,255,255,.35);margin-top:1em}
+.film .col p{font-size:.93em;line-height:1.35}
+.chev{position:absolute;z-index:3;left:50%;bottom:1.2em;width:1.6em;height:1.6em;border-right:2px solid #bbb;border-bottom:2px solid #bbb;transform:translateX(-50%) rotate(45deg) scale(1,.55);cursor:pointer}
+@media(max-width:900px){.film{height:auto;min-height:100vh}.film .bot{position:relative;grid-template-columns:1fr;gap:14px;padding:50vh 0 40px;left:0;right:0;margin:0 var(--m);bottom:0}}
+.full{background:#fff}
+.full img{background:#fff}
+.full>img{max-height:100vh;object-fit:contain}
+.full img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:100;background:#000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{width:100%;height:100%;object-fit:contain;background:#000}
+#lb button{position:absolute;top:0;bottom:0;width:18%;background:none;border:0;color:#fff;font-size:2.2em;cursor:pointer;opacity:.0;transition:opacity .2s}
+#lb button:hover{opacity:.9}#lb .pv{left:0;text-align:left;padding-left:.6em}#lb .nx{right:0;text-align:right;padding-right:.6em}
+#lb .n{position:absolute;left:0;right:0;bottom:1em;text-align:center;color:#fff;font-size:.8em;opacity:.7;pointer-events:none}
+.full .photos{columns:2;column-gap:0;background:#000}.full .photos img{break-inside:avoid}
+.full video{display:block;width:100%;background:#000}
+.full iframe{display:block;width:100%;height:100vh;border:0;background:#000}
+.cap{background:var(--dark);color:#fff;padding:1.4em var(--m) .8em;font-size:.86em;font-weight:700;text-transform:uppercase}
+.sec{background:var(--light);color:#000;padding:1em var(--m) 3.4em}
+.sec h4{color:#3d3d3d}
+.aw{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4em;font-size:.9em}
+.aw b{display:block;font-weight:700;color:#3d3d3d;margin-bottom:.4em}.aw span{color:#666}
+.abl div div{border-top:1px solid #cfcfcf;padding:.5em 0;color:#222}
+@media(max-width:700px){.aw{grid-template-columns:1fr 1fr}.full .photos{columns:1}}
+</style>
+<section class="view" id="v-project"></section>
+
+<section class="view" id="v-cv">
+ <div class="cvw" style="background:#0b84ff"><img src="img/cv_page.webp" alt="Andrea Grossi, curriculum vitae"><a class="cvd" href="Andrea_Grossi_CV.pdf" download>Download PDF ↓</a></div>
+</section>
+<section class="view" id="v-about">
+ <div class="hero film"><img src="img/about_new.webp" alt="Andrea Grossi" style="object-position:70% 50%">
+  <div class="bot"><div><h1 class="nm" style="margin-bottom:.8em">Andrea Grossi</h1><div class="meta"><b>Menswear and Denim Designer</b><br>Reggio Emilia, 1996</div><div class="gen">Denim, Menswear, Artwork, Treatments</div><div class="chips"><span>Grossi</span><span>Diesel</span><span>Consulting</span></div><div class="rule"></div></div>
+  <div class="col"><p>After a diploma in Graphic Design he graduated in Fashion Design at Polimoda, Florence, in 2019, showing his graduation collection during Pitti Uomo. In 2020 he was a finalist at the 35th Hyères Festival. At Diesel, under the creative direction of Glenn Martens, he designed denim for the show and seasonal collections and contributed to the patent of the Peel Off technique. In 2025 he founded Grossi in Parma, shown during Milan Fashion Week and finalist of the CNMI Fashion Trust. Alongside the brand he works as a denim consultant.</p></div></div>
+  <span class="chev" onclick="document.getElementById('abl').scrollIntoView({behavior:'smooth'})"></span></div>
+ <div class="sec" id="abl"><div class="aw abl" style="margin-top:1.4em">
+  <div><b>EXPERIENCE</b><div>Grossi, founder and creative director</div><div>Diesel, denim designer</div><div>Denim development consultant</div></div>
+  <div><b>AWARDS</b><div>CNMI Fashion Trust, finalist</div><div>Hyères Festival, finalist, 2020</div><div>FASHIONCLASH, Fashion Makes Sense Award, finalist, 2020</div><div>ISKO I-SKOOL Denim Design Award, 2018</div></div>
+  <div><b>EXHIBITIONS</b><div>Victoria and Albert Museum, London</div><div>Kensington Palace, London</div><div>Fondazione Sozzani, Milan</div><div>Milano Design Week, Delvis Unlimited</div></div>
+  <div><b>COLLABORATIONS &amp; PRESS</b><div>Weissestal, KARA, PDF, nss</div><div>Candiani, Delvis Unlimited, Rifle</div><div>Première Vision, Fashion Guest</div><div>Numéro, i-D, Fucking Young!</div></div>
+ </div></div>
+</section>
+
+<style>
+.ctl{display:grid;grid-template-columns:repeat(3,auto);gap:0 3em;justify-content:start;font-size:1.05em}
+.ctl small{display:block;font-size:.8em;font-weight:700;text-transform:uppercase;margin-bottom:.3em}
+.ctl a:hover{text-decoration:underline}
+.ct.on{display:flex}
+.ct{background:var(--dark);color:#fff;min-height:100vh;padding:0 var(--m) 5vw;flex-direction:column;justify-content:flex-end}
+.ct small{font-size:var(--fs);font-weight:700;text-transform:uppercase;color:#8d8d8d;display:block;margin-bottom:.6em;letter-spacing:0}
+.ct .mail{font-size:clamp(34px,8.4vw,230px);font-weight:700;letter-spacing:-.03em;line-height:.95;word-break:break-word;display:block;margin-bottom:5vw}
+.ct .mail:hover,.ct .two a:hover{color:var(--acc)}
+.ct .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ct .two a{border-top:1px solid #3a3a3a;padding:1.4vw 0 0;font-size:clamp(22px,3vw,80px);font-weight:500;letter-spacing:-.01em}
+@media(max-width:700px){.ct .two{grid-template-columns:1fr;gap:26px}}
+footer{background:#fff;color:#7d7d7d;padding:1.4em var(--m) 2em;display:flex;flex-wrap:wrap;gap:8px 1.6em;font-size:.86em;text-transform:uppercase;border-top:1px solid #e2e2e2}
+footer a:hover{color:#000}footer span{margin-left:auto}
+.ed{background:#f3f3f3;color:#111;min-height:100vh;padding:6em var(--m) 4em;font-size:14px}
+.ed h1{font-size:22px;text-transform:uppercase;margin-bottom:6px}
+.ed .bar{position:sticky;top:0;background:#f3f3f3;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;z-index:5;border-bottom:1px solid #ccc;margin-bottom:14px}
+.ed button{font:inherit;padding:8px 14px;border:1px solid #111;background:#fff;cursor:pointer}
+.ed button.pr{background:#111;color:#fff}
+.ed .it{background:#fff;border:1px solid #ddd;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:150px 1fr 1fr 1fr 110px;gap:8px;align-items:start}
+.ed .it.off{opacity:.45}
+.ed .it img{width:150px;height:84px;object-fit:cover}
+.ed label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:#777;margin-bottom:2px}
+.ed input,.ed textarea{width:100%;font:inherit;padding:6px;border:1px solid #bbb}
+.ed textarea{min-height:74px;resize:vertical}
+.ed .w2{grid-column:span 3}
+.ed .mv{display:flex;gap:8px;align-items:center;grid-column:1/-1;order:-1}.ed .mv b{margin-right:auto;font-size:16px}
+#edout{width:100%;min-height:120px;display:none;margin-top:10px;font:12px monospace}
+@media(max-width:900px){.ed .it{grid-template-columns:1fr}.ed .w2{grid-column:auto}}
+</style>
+<section class="view" id="v-contacts">
+ <div class="hero film"><img src="img/cv_contacts2.webp" alt="" style="object-position:80% 50%">
+  <div class="bot"><div><h1 class="nm" style="margin-bottom:.8em">Contacts</h1><div class="meta"><b>Andrea Grossi</b><br>Parma, Italy</div><div class="rule"></div></div>
+  <div class="col ctl"><a href="mailto:info@grossi.world"><small>Email</small>info@grossi.world</a><a href="https://www.instagram.com/grossi.uomo/" target="_blank" rel="noopener"><small>Instagram</small>@grossi.uomo ↗</a><a href="https://grossi.world" target="_blank" rel="noopener"><small>Brand website</small>grossi.com</a></div></div></div>
+</section>
+
+<section class="view ed" id="v-editor">
+ <h1>Editor</h1><p>Modifica testi, ordine e visibilità. Il primo della lista è il progetto in copertina.</p>
+ <div class="bar"><button class="pr" id="ed-apply">Applica e guarda il sito</button><button id="ed-copy">Copia modifiche per Claude</button><button id="ed-reset">Annulla tutte le modifiche</button></div>
+ <div id="ed-list"></div><textarea id="edout" readonly></textarea>
+</section>
+<footer>
+  <a href="#home">Projects</a><a href="#cv">CV</a><a href="#about">About</a><a href="#contacts">Contacts</a><a href="https://grossi.world" target="_blank" rel="noopener">Grossi</a><a href="#editor" id="edl">Editor</a>
+  <span>© 2026 Andrea Grossi</span>
+</footer>
+
+<script>
+/* ============ CONTENUTI: si modifica tutto da qui ============
+   cover: copertina 16:9. pages: pagine di portfolio (a tutta larghezza). photos: foto singole. row: fila in home. */
+const R=(p,a,b,w=2)=>Array.from({length:b-a+1},(_,i)=>p+String(a+i).padStart(w,"0"));
+const P=[
+ {id:"diesel",row:-1,title:"Diesel",by:"Denim Designer",place:"Milano and Breganze",year:"2019 2025",cover:"cv_diesel",pages:R("p",2,14),gen:"Denim, Treatments, Artwork, Runway",chips:["Show","Seasonal","Artisanal"],
+  syn:"Denim designer in the Diesel team from the arrival of Glenn Martens: research, sketches and collection plans for the Show and Seasonal lines, then artwork, placements, prints, jacquards, washes and laser treatments.",
+  take:"Contributed to the patent of the Peel Off technique, a destroyed effect fabric obtained with devoré. For the FW22 show he followed Artisanal on his own, with looks made entirely by upcycling leftover products.",
+  aw:[["FW22 Show","Manifesto, Peel Off, Jacquard"],["FW23 Show","Devoré"],["SS24 Show","Biker project"],["FW24 Show","Devoré, Peel Off"]]},
+ {id:"grossi",row:0,title:"Grossi",by:"Founder, Creative Director",place:"Italy",year:"2025",cover:"cv_grossi",pages:R("p",17,24),gen:"Menswear, Tailoring, Leather, Denim",chips:["SS27","FW26","FW25"],
+  syn:"Menswear brand founded in Parma in 2025 and shown on the Milano Moda Uomo calendar. Finalist of the CNMI Fashion Trust.",
+  take:"SS27 Hybrid: nylon tracksuits bonded on cotton, satin and check wool, then peeled off following a laser artwork. FW26 L'uomo per Gioco: leather, tartan and PizzEroticus lace. FW25: Mash-up, bonded and crystal denim.",
+  aw:[["CNMI Fashion Trust","Finalist"],["Milano Moda Uomo","Official calendar"]]},
+ {id:"weissestal",row:0,title:"Weissestal",by:"Grossi x Weissestal",place:"Italy",year:"2026",cover:"cv_weiss",embed:"selva/index.html",video:"selva/img/selva_video.mp4",poster:"selva/img/selva_video_poster.jpg",pages:["cov_weiss","wa03","wa00","wa01","wa02","p15","p16"],gen:"Porcelain, Artwork, Film",chips:["Selva","Natura Morta"],
+  syn:"Selva, the collaboration with Weissestal, a historic Italian porcelain company. Hand drawn artworks in the tradition of chinoiserie and Toile de Jouy, redrawn with contemporary and deliberately provocative elements.",
+  take:"Presented as Natura Morta: still lifes close to paintings, a film, and a site to visit each artwork: Selva, Vivario, Natura Morta, Piccioni and Ramage.",aw:[]},
+ {id:"balenciaga",row:1,title:"Balenciaga",by:"Design Project",place:"",year:"2025",cover:"cv_bal",pages:R("b",2,14),gen:"Denim, Embroidery, Tailoring",chips:["Sketch","Artwork"],
+  syn:"A design project for Balenciaga: hand sketched looks, embroidery and laser techniques on denim, outerwear and tailoring, with the full line up.",take:"",aw:[]},
+ {id:"gas",row:1,title:"Gas",by:"Design Project",place:"",year:"2025",cover:"cv_gas",pages:R("g",2,7,1),gen:"Denim, Engineered Wash, Fabric Innovation",chips:["Engineered","Liquid","Thermo","Padded"],
+  syn:"A denim project for Gas in four stories: an engineered construction with twisted seams and laser wash, a liquid 100% lyocell denim, a shape memory denim and a padded interpretation of denim for winter.",take:"",aw:[]},
+ {id:"zara",row:1,title:"Zara",by:"Design Project",place:"",year:"2025",cover:"cv_zara",pages:R("z",2,4,1),gen:"Denim, Research, Fabric Innovation",chips:["Thermo","Liquid","Transparent"],
+  syn:"A denim research project for Zara built on three fabrics: a shape memory denim that keeps its form when baked, a 100% lyocell denim with a liquid look, and a cotton woven with soft nylon for a burnout effect.",take:"",aw:[]},
+ {id:"va-museum",row:2,title:"Victoria and Albert Museum",by:"Marie Antoinette Style Exhibition",place:"United Kingdom",year:"2025",cover:"cv_va",photos:["va01","va02","va03","va04","va00","va07","va05"],gen:"Exhibition",chips:["London"],
+  syn:"The Toile de Jouy gown from the graduation collection on display at the Victoria and Albert Museum in London, and before that at Kensington Palace.",take:"",aw:[["Victoria and Albert Museum","London"],["Kensington Palace","London"]]},
+ {id:"pdf",row:2,title:"PDF",by:"PDF x Andrea Grossi",place:"Italy",year:"2023",cover:"cv_pdf",pages:["c36","c37","c38"],gen:"Collection Design, Artwork, Campaign",chips:["SS24"],
+  syn:"PDF x Andrea Grossi, engineered by Andrea Grossi for the brand of Domenico Formichetti: design and development of every piece of the collab, from screen printing to laser artwork.",
+  take:"A Toile de Jouy drawn by hand and translated into screen print, and a jacquard inspired by old carpets, overdyed with an irregular technique.",aw:[]},
+ {id:"nss",row:3,title:"nss",by:"Andrea Grossi x nss",place:"Italy",year:"2022",cover:"cv_nss",pages:["n2","n3"],photos:["ns04","ns03","ns02","ns00","ns01"],gen:"Artwork, T-shirt",chips:["nssx"],
+  syn:"Andrea Grossi x nss: a T-shirt for nssx with a front and back body artwork printed at real size, running over the collar.",take:"",aw:[]},
+ {id:"delvis",row:3,title:"Delvis Unlimited",by:"Falling into Life",place:"Italy",year:"2022",cover:"cv_delvis",pages:["dv_godia","dv_view","dv_w02","dv_m02","dv_m15","d3","d2","dl1"],gen:"Furniture, Artwork",chips:["Milano Design Week"],
+  syn:"Two pieces for Falling into Life, the Delvis Unlimited collection shown at Milano Design Week 2022: the Godia armchair covered in a Toile de Jouy artwork and the Oriental Cube.",take:"",aw:[["Milano Design Week","2022 | Falling into Life"]]},
+ {id:"rifle",row:4,title:"Rifle",by:"Capsule Collection",place:"Italy",year:"2018",cover:"cv_rifle",pages:["q45"],gen:"Denim, Capsule Collection",chips:["6 outfits"],
+  syn:"Capsule collection of six outfits for the rebranding of Rifle jeans, developed with Polimoda.",take:"",aw:[]},
+ {id:"isko",row:4,title:"ISKO",by:"I-SKOOL Denim Design Award",place:"Italy",year:"2018",cover:"cv_isko",pages:["q44",...R("ib",1,11)],photos:["isk00","isk01","isk02","isk03","isk04","isk06","isk05","isk07","isk08","isk09","isk10","isk12","isk13","isk14","isk15","isk17"],gen:"Denim, Award",chips:["Winner"],
+  syn:"Turn Over, the project for the ISKO I-SKOOL Denim Design Award 2018, shown at BASE Milano in June 2018.",take:"Winner of the alternative fibers award, awarded by Lenzing, New York.",
+  aw:[["ISKO I-SKOOL","2018 | Alternative fibers award"]]},
+ {id:"candiani",row:4,title:"Candiani",by:"Candiani Denim",place:"Italy",year:"2023",cover:"cv_candiani",photos:["can06","can07","can08","can01","can00","can03","can02","can04","can09","can10","can11","can12","can13","can14","can15"],gen:"Denim",chips:["One of a kind"],
+  syn:"A pair of jeans developed with Candiani Denim, shown at the Candiani event and photographed on the designer.",take:"",aw:[]},
+ {id:"graduation",row:5,title:"Graduate Collection",by:"Polimoda, Season 1",place:"Italy",year:"2019",cover:"cv_grad",pages:["q38","g21","q39","q40","c32","q41","g26","g27","g28","g29","g30","g31","q42","g33","q43","g35","g36","g37"],gen:"Menswear, Toile de Jouy, Leather",chips:["Pitti Uomo"],
+  syn:"Season 1, Welcome to Deus-Land. The graduation collection shown during Pitti Uomo in Florence at the Polimoda show.",
+  take:"Avatars and bodysuits: Toile de Jouy prints, laser cut reflective fabrics, 3D body muscle leather and zero waste recycled leather.",
+  aw:[["Polimoda Show","2019 | Pitti Uomo, Florence"]]},
+ {id:"hyeres",row:5,title:"Festival de Hyères",by:"Season 2",place:"France",year:"2020",cover:"cv_hyeres",pages:["q32","q33","q34","q35","q36","h08","h09","h10","q37","h12","h13","h14","c21","h16","h17","h18","h19"],gen:"Menswear, Leather, Print",chips:["Finalist"],
+  syn:"Season 2, the collection selected among the finalists of the 35th Hyères International Festival of Fashion.",
+  take:"Tattooed body prints on embossed and recycled leather, anatomical scuba reliefs, laser corrosion, Toile de Jouy. Driver gloves made in collaboration with the Chanel atelier Causse.",
+  aw:[["Hyères Festival","2020 | Finalist, 35th edition"]]},
+ {id:"kara",row:5,title:"Kara",by:"KARA x Andrea Grossi",place:"United States",year:"2022",cover:"cv_kara",pages:R("p",25,31),photos:["ka03","ka00","ka01","ka02",...R("kc",0,11)],gen:"Upcycling, Bags, Campaign, Pop Up",chips:["Selfridges","New York"],
+  syn:"A one of a kind capsule of three handbags and six wearable accessories, built from laser cut vintage T-shirts bonded to leather, jersey and stonewashed denim with Sashiko stitching.",
+  take:"Creative direction of product, artwork and campaign, shot in Milan. Sold at Selfridges London and in a dedicated pop up shop in New York, opened on December 1, 2022.",
+  aw:[["Selfridges, London","Exclusive collection"],["New York","Pop up shop, 2022"]]}
+];
+const ROWS=[["Brand and collaboration","r2"],["Design projects","r3"],["Collections","r3"],["Collaborations","r3"],["Exhibitions","r2"],["Denim","r3"]];
+/* logo: [file, altezza in em, filtro] */
+const YR=y=>String(y||"").trim().replace(/^(\d{4})\s+(\d{4})$/,"$1 – $2");
+const LG={diesel:["lg_diesel.png",3.4],grossi:["logo_grossi.png",2],weissestal:["lg_weissestal.svg",3.2],balenciaga:["lg_balenciaga.png",1.35],zara:["lg_zara.png",3],gas:["lg_gas.png",2],pdf:["lg_pdf.png",1.9],candiani:["lg_candiani.png",2.6],kara:["lg_kara.png",3.6],rifle:["lg_rifle.png",2.4],nss:["lg_nss.png",2.6],delvis:["lg_delvis.png",2.6]};
+const ORD=["diesel","grossi","weissestal","balenciaga","zara","gas","hyeres","graduation","kara","nss","pdf","va-museum","delvis","candiani","isko","rifle"];
+const RW={grossi:0,weissestal:0,balenciaga:1,zara:1,gas:1,hyeres:2,graduation:2,kara:3,nss:3,pdf:3,"va-museum":4,delvis:4,rifle:5,isko:5,candiani:5};
+P.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));P.forEach(p=>p.row=p.id in RW?RW[p.id]:-1);
+let ED={};try{ED=JSON.parse(localStorage.getItem("ag_edit2")||"{}")}catch(e){}
+const P0=P.map(p=>({...p}));
+if(ED.fields)P.forEach(p=>Object.assign(p,ED.fields[p.id]||{}));
+if(ED.order)P.sort((a,b)=>{const i=ED.order.indexOf(a.id),j=ED.order.indexOf(b.id);return (i<0?99:i)-(j<0?99:j)});
+if(ED.hidden)for(let i=P.length-1;i>=0;i--)if(ED.hidden.includes(P[i].id))P.splice(i,1);
+const I=n=>`img/${n}.webp`;
+const T=(p,k=1)=>LG[p.id]?`<div class="lgw"><img class="lg" src="img/${LG[p.id][0]}" alt="${p.title}" style="height:${LG[p.id][1]*k}em"></div>`:`<div class="nm">${p.title}</div>`;
+const meta=p=>`<b>${p.by}</b>${p.by&&(p.place||p.year)?" ":""}${p.place} ${YR(p.year)}`;
+const txt=p=>[p.syn,p.take].filter(Boolean).join(" ");
+const tile=p=>`<a class="tile" href="#${p.id}" data-id="${p.id}">${p.cover?`<img loading="lazy" src="${I(p.cover)}" alt="${p.title}">`:""}
+ <div class="t">${T(p,1.05)}<div class="by">${meta(p)}</div></div></a>`;
+const by=id=>P.find(p=>p.id===id);
+const g=P[0];
+document.getElementById("home-hero").href="#"+g.id;
+document.getElementById("home-hero").innerHTML=`<img src="${I(g.cover)}" alt=""><div class="ttl">${T(g,2.3)}</div>
+ <div class="bot"><div class="by"><b>${g.by}</b><br>${g.place} ${YR(g.year)}</div><p class="syn">${g.syn}</p></div>`;
+const rest=P.slice(1);
+{const yr=p=>String(p.year||"").trim().replace(/\s+/," – ");const it=p=>`<a href="#${p.id}" data-pid="${p.id}"><b>${p.title}</b><span>${yr(p)}</span></a>`;
+ const byY=ids=>ids.map(by).filter(Boolean).sort((x,y)=>parseInt(String(y.year).slice(-4))-parseInt(String(x.year).slice(-4)));
+ const grps=[["Main projects",["diesel","grossi"].map(by).filter(Boolean)],["Collaborations",byY(["weissestal","pdf","candiani","kara","nss","delvis"])],["Design projects",["balenciaga","zara","gas"].map(by).filter(Boolean)],["Exhibitions and awards",byY(["va-museum","hyeres","graduation","isko","rifle"])]].filter(x=>x[1].length);
+ document.getElementById("ddm").innerHTML=grps.map(x=>`<div class="grp"><small>${x[0]}</small>${x[1].map(it).join("")}</div>`).join("");
+ const dd=document.getElementById("dd");
+ document.getElementById("ddb").addEventListener("click",e=>{if(matchMedia("(hover:none)").matches||e.detail===0){e.preventDefault();dd.classList.toggle("open")}});
+ document.addEventListener("click",e=>{if(!dd.contains(e.target))dd.classList.remove("open")});
+ document.getElementById("ddm").addEventListener("click",e=>{if(e.target.closest("a")){dd.classList.remove("open");document.activeElement&&document.activeElement.blur()}});}
+document.getElementById("row0").innerHTML=rest.filter(p=>p.row===0).map(tile).join("");
+document.getElementById("wall").innerHTML=ROWS.slice(1).map((r,i)=>{const it=rest.filter(p=>p.row===i+1);return it.length?`<h4>${r[0]}</h4><div class="row ${it.length===2?"r2":r[1]}">${it.map(tile).join("")}</div>`:""}).join("");
+/* hover card */
+const card=document.getElementById("card");let tm;
+document.addEventListener("mouseover",e=>{
+ const t=e.target.closest("#v-home .tile");if(!t||!matchMedia("(hover:hover)").matches)return;
+ clearTimeout(tm);tm=setTimeout(()=>{const p=by(t.dataset.id);if(!p||!p.syn)return;const r=t.getBoundingClientRect(),w=r.width*1.04;
+  card.href="#"+p.id;card.innerHTML=`<div class="im">${p.cover?`<img src="${I(p.cover)}" alt="">`:""}<div>${T(p,1.05)}<div class="by">${meta(p)}</div></div></div>
+   <div class="bd"><p>${p.syn}</p><div class="mt">${p.gen}</div></div>`;
+  card.style.width=w+"px";card.style.left=Math.max(8,Math.min(r.left-(w-r.width)/2,innerWidth-w-8))+scrollX+"px";card.style.top=r.top+scrollY-r.height*.02+"px";card.style.display="block";},450);
+});
+document.addEventListener("mouseout",e=>{if(e.target.closest("#v-home .tile"))clearTimeout(tm)});
+card.addEventListener("mouseleave",()=>card.style.display="none");
+function project(p){
+ const i=P.indexOf(p),more=[P[(i+1)%P.length],P[(i+2)%P.length]];
+ document.getElementById("v-project").innerHTML=`
+ <div class="hero film">${p.cover?`<img src="${I(p.cover)}" alt="">`:""}
+  <div class="bot"><div><div class="big">${T(p)}</div><div class="meta">${p.by?`<b>${p.by}</b><br>`:""}${[p.place,YR(p.year)].filter(Boolean).join(", ")}</div>${p.gen?`<div class="gen">${p.gen}</div>`:""}${p.chips?`<div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}<div class="rule"></div></div>
+  <div class="col"><p>${txt(p)}</p></div></div>
+  <span class="chev" id="chev"></span></div>
+ <div class="full" id="sec">
+  ${p.embed?`<div class="cap">Selva, Natura Morta: the project</div><iframe src="${p.embed}" title="Selva, Natura Morta" loading="lazy"></iframe>`:""}
+  ${p.video?`<div class="cap">Film</div><video src="${p.video}" poster="${p.poster||""}" controls playsinline preload="none"></video>`:""}
+  ${p.embed?`<div class="cap">Artworks and collection</div>`:""}
+  ${p.pages?p.pages.map(n=>`<img loading="lazy" src="${I(n)}" alt="${p.title}">`).join(""):""}
+  ${p.photos?`<div class="photos">${p.photos.map(n=>`<img loading="lazy" src="${I(n)}" alt="${p.title}">`).join("")}</div>`:""}
+ </div>
+ <div class="sec">${p.aw&&p.aw.length?`<h4>Awards and shows</h4><div class="aw">${p.aw.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}</div>`:""}
+  <h4>More projects</h4><div class="row r2">${more.map(tile).join("")}</div></div>`;
+ document.getElementById("chev").onclick=()=>document.getElementById("sec").scrollIntoView({behavior:"smooth"});
+}
+/* editor */
+const EF=[["by","Ruolo"],["place","Paese"],["year","Anno"],["gen","Categorie"],["syn","Descrizione",1],["take","Dettagli",1]];
+let EL=(ED.order?[...ED.order,...P0.map(p=>p.id).filter(i=>!ED.order.includes(i))]:P0.map(p=>p.id)),EH=new Set(ED.hidden||[]),EFv=JSON.parse(JSON.stringify(ED.fields||{}));
+const esc=t=>String(t||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function edSave(){try{localStorage.setItem("ag_edit2",JSON.stringify({order:EL,hidden:[...EH],fields:EFv}))}catch(e){}}
+function edDraw(){
+ document.getElementById("ed-list").innerHTML=EL.map((id,i)=>{const o=P0.find(p=>p.id===id),p={...o,...(EFv[id]||{})};
+  return `<div class="it${EH.has(id)?" off":""}" data-id="${id}">${o.cover?`<img src="${I(o.cover)}" alt="">`:"<div></div>"}
+   ${EF.map(([k,l,big])=>`<div class="${big?"w2":""}"><label>${l}</label>${big?`<textarea data-k="${k}">${esc(p[k])}</textarea>`:`<input data-k="${k}" value="${esc(p[k])}">`}</div>`).join("")}
+   <div class="mv"><b>${i+1}. ${o.title}</b><button data-a="up">↑ Su</button><button data-a="dn">↓ Giù</button><button data-a="hide">${EH.has(id)?"Mostra":"Nascondi"}</button></div></div>`}).join("");
+}
+document.getElementById("ed-list").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const id=e.target.closest(".it").dataset.id;(EFv[id]=EFv[id]||{})[k]=e.target.value;edSave()});
+document.getElementById("ed-list").addEventListener("click",e=>{const a=e.target.dataset.a;if(!a)return;const id=e.target.closest(".it").dataset.id,i=EL.indexOf(id);
+ if(a==="up"&&i>0)[EL[i-1],EL[i]]=[EL[i],EL[i-1]];if(a==="dn"&&i<EL.length-1)[EL[i+1],EL[i]]=[EL[i],EL[i+1]];if(a==="hide")EH.has(id)?EH.delete(id):EH.add(id);edSave();edDraw()});
+document.getElementById("ed-apply").onclick=()=>{edSave();location.hash="#home";location.reload()};
+document.getElementById("ed-reset").onclick=()=>{try{localStorage.removeItem("ag_edit2")}catch(e){}location.hash="#editor";location.reload()};
+document.getElementById("ed-copy").onclick=()=>{const t=JSON.stringify({order:EL,hidden:[...EH],fields:EFv},null,1),o=document.getElementById("edout");o.value=t;o.style.display="block";o.select();
+ navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{document.getElementById("ed-copy").textContent="Copiato, incollalo in chat"}).catch(()=>{})};
+/* Lightbox: clic su una pagina o foto del progetto, si adatta allo schermo */
+const LB=document.getElementById("lb");let lbL=[],lbI=0;
+function lbShow(i){lbI=(i+lbL.length)%lbL.length;LB.querySelector("img").src=lbL[lbI].currentSrc||lbL[lbI].src;LB.querySelector(".n").textContent=(lbI+1)+" / "+lbL.length}
+function lbClose(){LB.classList.remove("on");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});const t=lbL[lbI];if(t)t.scrollIntoView({block:"center"})}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.closest&&t.closest("#lb")){if(t.classList.contains("pv"))lbShow(lbI-1);else if(t.classList.contains("nx"))lbShow(lbI+1);else lbClose();return}
+ if(t.tagName==="IMG"&&t.closest(".full,.cvw")){lbL=[...t.closest(".full,.cvw").querySelectorAll("img")];LB.classList.add("on");lbShow(lbL.indexOf(t));if(LB.requestFullscreen)LB.requestFullscreen().catch(()=>{})}});
+document.addEventListener("keydown",e=>{if(!LB.classList.contains("on"))return;if(e.key==="Escape")lbClose();if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();lbShow(lbI+1)}if(e.key==="ArrowLeft")lbShow(lbI-1)});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&LB.classList.contains("on"))LB.classList.remove("on")});
+window.addEventListener("hashchange",()=>LB.classList.remove("on"));
+const PUB=location.hostname!==""&&!/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);if(PUB){const e=document.getElementById("edl");if(e)e.remove();try{localStorage.removeItem("ag_edit2")}catch(e){}}
+function route(){
+ const h=location.hash.slice(1)||"home",p=by(h);
+ const v=p?"project":(["cv","about","contacts","editor"].includes(h)&&!(PUB&&h==="editor")?h:"home");
+ if(v==="editor")edDraw();
+ if(p)project(p);card.style.display="none";
+ document.body.classList.toggle("light",v==="editor");
+ document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+ document.querySelectorAll("[data-nav]").forEach(e=>e.classList.toggle("on",e.dataset.nav===v));
+ document.querySelectorAll("#ddm a").forEach(a=>a.classList.toggle("cur",a.dataset.pid===h));const ddx=document.getElementById("dd");if(ddx)ddx.classList.remove("open");
+ window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
