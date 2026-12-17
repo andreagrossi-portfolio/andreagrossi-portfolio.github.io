@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selva, Natura Morta</title>
+<style>
+@font-face{font-family:"Libre Caslon Display";src:url(fonts/caslon.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:300;src:url(fonts/jost-300.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/jost-400.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#f2ede6;font-family:Jost,system-ui,sans-serif;font-weight:300;overflow:hidden}
+#deck{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.page{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:#000}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#0b0a07}
+.wl{position:absolute;left:64px;top:36px;height:42px}
+.gl{position:absolute;right:64px;top:42px;height:22px}
+.selva{position:absolute;left:50%;top:22px;height:150px;transform:translateX(-50%)}
+.nm{position:absolute;left:50%;bottom:44px;width:300px;transform:translateX(-50%)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,5,.72),rgba(8,7,5,0) 24%,rgba(8,7,5,0) 80%,rgba(8,7,5,.75))}
+/* page 2 */
+.txt{position:absolute;left:50%;top:205px;transform:translateX(-50%);width:1000px;text-align:center;font-size:18px;line-height:1.65;letter-spacing:.012em}
+.txt p+p{margin-top:16px}
+.refs{position:absolute;left:50%;top:560px;transform:translateX(-50%);display:flex;gap:44px;align-items:flex-end}
+.refs figure{margin:0;text-align:center}
+.refs img{display:block;height:400px;width:auto;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.refs figcaption{margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+/* page 3 */
+.wall{background:radial-gradient(ellipse 62% 70% at 50% 44%,#2a2318 0%,#17130d 48%,#0a0806 100%)}
+.rail{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.item{flex:0 0 1920px;min-width:0;height:1080px;scroll-snap-align:center;scroll-snap-stop:always;position:relative}
+.frame{position:absolute;left:50%;top:50%;width:1500px;aspect-ratio:10271/6020;transform:translate(-50%,-52%);filter:drop-shadow(0 50px 60px rgba(0,0,0,.75)) drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.frame .pic{position:absolute;left:2.6%;top:4.4%;width:94.8%;height:91.2%;object-fit:cover}
+.frame .shadow{position:absolute;left:2.6%;top:4.4%;width:94.8%;height:91.2%;box-shadow:inset 0 12px 26px rgba(0,0,0,.6),inset 0 0 10px rgba(0,0,0,.55)}
+.frame .gilt{position:absolute;inset:0;width:100%;height:100%}
+.plaque{position:absolute;left:50%;top:calc(50% + 440px);transform:translateX(-50%);padding:9px 30px 8px;font-family:"Libre Caslon Display",Georgia,serif;font-size:19px;letter-spacing:.06em;color:#2a1d08;
+ background:linear-gradient(180deg,#e2c983 0%,#b08d43 55%,#8f6d2c 100%);border-radius:2px;
+ box-shadow:0 4px 10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,250,220,.6),inset 0 0 0 1px rgba(60,40,10,.5),inset 0 0 0 4px rgba(255,235,180,.18)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f5e2a8,#6b4f1c)}
+.plaque::before{left:10px}.plaque::after{right:10px}
+.arrow{position:absolute;top:51%;transform:translateY(-50%);width:84px;height:84px;border:0;background:none;cursor:pointer;opacity:.7;transition:opacity .2s}
+.arrow:hover{opacity:1}.arrow[disabled]{opacity:.15;cursor:default}
+.arrow svg{width:100%;height:100%;stroke:#f2ede6;stroke-width:1.2;fill:none}
+#prev{left:60px}#next{right:60px}
+.count{position:absolute;right:64px;bottom:36px;opacity:.55;font-size:14px;letter-spacing:.3em}
+.vrefs{position:absolute;right:64px;top:300px;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.vrefs img{height:108px;width:auto;display:block;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.lab{position:absolute;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.vtitle{position:absolute;left:0;right:0;top:186px;text-align:center;font-family:"Libre Caslon Display",Georgia,serif;font-size:30px;letter-spacing:.14em;text-transform:uppercase}
+/* page 5 museum */
+.mus{background:#f3efe6;color:#14224f}
+.mview{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+.mview.drag{cursor:grabbing}
+.mcan{position:absolute;left:0;top:0;width:1920px;height:1200px;background:#f3efe6;transform-origin:0 0}
+.mcan img.art{position:absolute;left:340px;top:40px;width:1240px;height:1010px;object-fit:contain;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.mspot{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;transform-origin:0 0;transform:scale(calc(1/var(--s,1)));display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mspot .n{display:grid;place-items:center;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#14224f;color:#f3efe6;font-family:"Libre Caslon Display",Georgia,serif;font-size:12px;box-shadow:0 0 0 2px #f3efe6,0 6px 14px rgba(20,34,79,.3);position:relative}
+.mspot .n::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(20,34,79,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.mspot .t{margin-top:-15px;background:#fff;color:#14224f;font-family:Jost,sans-serif;font-size:13px;letter-spacing:.06em;padding:8px 12px;box-shadow:0 6px 18px rgba(20,34,79,.18);opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.mview.near .mspot .t,.mspot:hover .t{opacity:1;transform:none}
+.mview.tour .mspot{opacity:0;pointer-events:none}
+.mhead{position:absolute;left:64px;top:40px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;z-index:3;pointer-events:none}
+.mhead b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:28px;letter-spacing:.12em;display:block;margin-bottom:6px}
+.mmode{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:3;display:flex;border:1px solid rgba(20,34,79,.35);background:rgba(243,239,230,.85)}
+.mmode button{border:0;background:none;color:#14224f;font:12px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:12px 18px;cursor:pointer}
+.mmode button.on{background:#14224f;color:#f3efe6}
+.mcred{position:absolute;right:64px;top:46px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;z-index:3;pointer-events:none}
+.mcard{position:absolute;left:64px;bottom:132px;width:470px;background:rgba(243,239,230,.95);padding:30px 34px 28px;box-shadow:0 20px 50px rgba(20,34,79,.22);z-index:4;transition:opacity .5s,transform .5s}
+.mcard.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+.mcard .mx{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;color:#14224f;cursor:pointer;opacity:.6}
+.mcard .no{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.65}
+.mcard h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:34px;letter-spacing:.03em;margin:8px 0 14px}
+.mcard p{font-size:15.5px;line-height:1.62}.mcard p+p{margin-top:10px}
+.mcard em{font-style:italic;color:#2747b0}
+.mzoom{position:absolute;right:64px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:8px}
+.mzoom button{width:46px;height:46px;border:1px solid rgba(20,34,79,.35);background:rgba(243,239,230,.9);color:#14224f;font-size:22px;cursor:pointer}
+.mzoom button.fit{font-size:16px}
+.mmini{position:absolute;right:64px;bottom:120px;width:200px;z-index:3;box-shadow:0 10px 30px rgba(20,34,79,.18);background:#f3efe6;cursor:pointer}
+.mmini img{display:block;width:100%;mix-blend-mode:multiply}
+.mmini .vp{position:absolute;border:1.5px solid #14224f;background:rgba(20,34,79,.08);pointer-events:none}
+.mhint{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(243,239,230,.88);padding:9px 16px;transition:opacity .8s;pointer-events:none}
+.mhint.gone{opacity:0}
+.mbar{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;justify-content:center;gap:6px;z-index:3;background:linear-gradient(0deg,rgba(243,239,230,.96),rgba(243,239,230,0));transition:opacity .4s}
+.mbar.off{opacity:0;pointer-events:none}
+.mbar button.c{border:0;background:none;cursor:pointer;color:#14224f;font-family:"Libre Caslon Display",Georgia,serif;font-size:15px;min-width:44px;height:44px;border-bottom:1px solid rgba(20,34,79,.3);opacity:.75}
+.mbar button.c:hover{opacity:1}.mbar button.c.on{opacity:1;border-bottom:2px solid #14224f}
+.mbar .nav{border:1px solid rgba(20,34,79,.35);background:none;color:#14224f;width:44px;height:44px;border-radius:50%;cursor:pointer;margin:0 14px;font-size:18px}
+.mbar .nav[disabled]{opacity:.2;cursor:default}
+.mintro{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(243,239,230,.9);transition:opacity .9s}
+.mintro.gone{opacity:0;pointer-events:none}
+.mintro .k{font-size:12px;letter-spacing:.4em;text-transform:uppercase;opacity:.7}
+.mintro img{height:150px;margin:18px 0 8px;filter:brightness(0) saturate(100%) invert(12%) sepia(40%) saturate(2400%) hue-rotate(212deg)}
+.mintro p{font-size:17px;max-width:560px;text-align:center;line-height:1.6;margin:6px 0 30px}
+.mbtns{display:flex;gap:14px}
+.mintro button{border:1px solid #14224f;background:none;color:#14224f;font:13px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;padding:15px 30px;cursor:pointer}
+.mintro button:hover{background:#14224f;color:#f3efe6}
+/* page 6 */
+.allm{background:#0b0a07}
+.am-t{position:absolute;left:0;right:0;top:120px;text-align:center}
+.am-t .k{font-size:12px;letter-spacing:.34em;text-transform:uppercase;opacity:.6}
+.am-t h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:40px;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 18px}
+.am-t p{font-size:17px;line-height:1.6;max-width:820px;margin:0 auto;opacity:.85}
+.cards{position:absolute;left:50%;top:430px;transform:translateX(-50%);display:flex;gap:28px}
+.card{width:300px;cursor:default;text-align:left}
+.card .im{width:300px;height:360px;background:#f3efe6;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform 1.2s}
+.card.live{cursor:pointer}.card.live:hover .im img{transform:scale(1.06)}
+.card.soon .im img{filter:grayscale(.2);opacity:.55}
+.card .tag{position:absolute;left:14px;top:14px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;padding:7px 10px;background:#14224f;color:#f3efe6}
+.card.soon .tag{background:rgba(11,10,7,.75)}
+.card h4{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:.06em;margin:18px 0 6px}
+.card p{font-size:14px;line-height:1.55;opacity:.75}
+/* pages 7-8 Triennale */
+.tri2{background:#0b0a07}
+.tri2 .im{position:absolute;left:96px;top:162px;width:1240px;height:692px;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.tri2 .col{position:absolute;left:1420px;top:200px;width:410px}
+.tri2 .col h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:38px;letter-spacing:.06em;line-height:1.15;margin:14px 0 14px}
+.tri2 .col .when{font-size:13px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;line-height:1.8}
+.tri2 .col p{font-size:16px;line-height:1.7;margin-top:26px}
+.tri2 .col .pr{margin-top:34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+.titem{flex:0 0 1920px;height:1080px;scroll-snap-align:center;scroll-snap-stop:always;position:relative}
+.titem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tcap{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.tshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,7,5,.6),rgba(8,7,5,0) 18%,rgba(8,7,5,0) 82%,rgba(8,7,5,.6))}
+.ttitle{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:"Libre Caslon Display",Georgia,serif;font-size:17px;letter-spacing:.3em;text-transform:uppercase;pointer-events:none;opacity:.55}
+.ttitle span{display:block;margin-top:8px;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.3em}
+.tri2 .col p+p{margin-top:14px}
+/* page dots */
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:5}
+#dots button{width:8px;height:8px;border-radius:50%;border:1px solid #f2ede6;background:none;padding:0;cursor:pointer;opacity:.6}
+#dots button.on{background:#f2ede6;opacity:1}
+.down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:26px;height:26px;border:0;background:none;cursor:pointer;opacity:.6}
+.down svg{width:100%;height:100%;stroke:#f2ede6;stroke-width:1.4;fill:none}
+</style></head><body>
+<div id="deck">
+<section class="page" id="p1"><div class="stage">
+ <img class="bg" src="img/nm_K.jpg" alt="Natura morta con tre mazzi di fiori, scoiattolo e pappagallo"><div class="shade"></div>
+ <img class="wl" src="img/weissestal.svg" alt="Weissestal"><img class="gl" src="img/grossi.png" alt="Grossi">
+ <img class="selva" src="img/selva_def.png" alt="Selva"><img class="nm" src="img/title_nm.png" alt="Natura Morta">
+ <button class="down" data-go="1" aria-label="Pagina successiva"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+</div></section>
+<section class="page" id="p2"><div class="stage" style="background:#000">
+ <img class="wl" src="img/weissestal.svg" alt="Weissestal"><img class="gl" src="img/grossi.png" alt="Grossi">
+ <img class="selva" src="img/selva_def.png" alt="Selva" style="height:120px">
+ <div class="txt">
+  <p>Selva prende ispirazione dalla parte centrale del Giardino delle delizie di Bosch e racconta con spirito critico il rapporto alienante dell'uomo contemporaneo con la natura, che esprime la sua bellezza e i suoi moti mentre l'uomo la attraversa in un viaggio dantesco verso una meta a lui ignota.</p>
+  <p>Il doppio sguardo che i pezzi richiedono apre un dialogo tra l'aspetto, ispirato alla toile de Jouy francese, e le raffigurazioni al suo interno, in tensione tra eleganza e provocazione. La collezione viene raccontata attraverso nature morte dall'aspetto di dipinti caravaggeschi, che richiamano un linguaggio elegante e antico e proprio per questo un senso di nostalgia, riletto e reinterpretato a un secondo sguardo.</p>
+  <p>Come negli artwork, ogni natura morta è composta da un mix di elementi armonici e dissonanti.</p>
+ </div>
+ <div class="refs">
+  <figure><img src="img/ref_dore.jpg" alt="Gustave Doré, Inferno, Canto I"><figcaption>Gustave Doré, Inferno, Canto I</figcaption></figure>
+  <figure><img src="img/ref_bosch.jpg" alt="Hieronymus Bosch, Il Giardino delle delizie"><figcaption>Hieronymus Bosch, Il Giardino delle delizie</figcaption></figure>
+ </div>
+</div></section>
+<section class="page" id="p3"><div class="stage wall">
+ <div class="rail" id="rail"></div>
+ <img class="wl" src="img/weissestal.svg" alt="Weissestal"><img class="gl" src="img/grossi.png" alt="Grossi">
+ <button class="arrow" id="prev" aria-label="Dipinto precedente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+ <button class="arrow" id="next" aria-label="Dipinto successivo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+ <div class="count" id="count"></div>
+</div></section>
+<section class="page" id="p4"><div class="stage" style="background:#000">
+ <video id="sv" src="img/selva_video.mp4" poster="img/selva_video_poster.jpg" muted playsinline loop preload="auto" style="position:absolute;left:96px;top:162px;width:1344px;height:756px;object-fit:cover;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.8)" aria-label="Video Selva: in prima persona, un uomo mangia tortelli d'erbetta nel piatto Selva, alza lo sguardo sulla tavola rotonda a fine cena, accende una sigaretta e nel fumo compaiono i loghi"></video>
+ <button id="snd" style="position:absolute;left:96px;top:940px;background:transparent;color:#efe9df;border:1px solid rgba(239,233,223,.4);font:12px/1 Jost,sans-serif;letter-spacing:.24em;padding:11px 18px;cursor:pointer;text-transform:uppercase">Audio</button>
+ <div class="lab" style="left:1500px;top:166px">Video, concept</div>
+ <div style="position:absolute;left:1500px;top:206px;width:330px;font-size:15px;line-height:1.7;letter-spacing:.01em">
+  <p>Una cena che diventa natura morta. In un unico piano sequenza in prima persona il protagonista, vestito Grossi, mette le cuffie, fa partire la musica e finisce un piatto di tortelli d'erbetta, scoprendo boccone dopo boccone il disegno Selva.</p>
+  <p style="margin-top:14px">Alza lo sguardo: la tavola di fine cena, i pezzi Weissestal, la frutta, i fiori e i commensali assenti, abiti seduti come still life, compongono un quadro vivente.</p>
+  <p style="margin-top:14px">Si toglie le cuffie, la musica si spegne, accende una sigaretta e nel fumo appaiono Selva, Weissestal e Grossi.</p>
+  <p style="margin-top:22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6">Riferimento per le riprese reali</p>
+ </div>
+</div></section>
+<script>
+(function(){var v=document.getElementById('sv'),b=document.getElementById('snd');
+b.onclick=function(){v.muted=!v.muted;b.textContent=v.muted?'Audio':'Muto';if(v.paused)v.play();};
+v.onclick=function(){v.paused?v.play():v.pause();};
+try{new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.6}).observe(v);}catch(e){}
+})();
+</script>
+
+<section class="page" id="p5"><div class="stage mus">
+ <div class="mview" id="mview"><div class="mcan" id="mcan"><img class="art" id="mart" src="img/art_selva.jpg" alt="Selva: disegno a inchiostro blu su bianco, una radura di gigli, girasoli e funghi giganti dove animali selvatici dormono tra bottiglie vuote mentre un rider a cavallo entra al centro" draggable="false"></div></div>
+ <div class="mhead"><b>Selva</b>Museo digitale</div>
+ <div class="mmode" id="mmode"><button data-m="free" class="on">Esplora</button><button data-m="tour">Tour guidato</button></div>
+ <div class="mcred">Grossi x Weissestal</div>
+ <div class="mcard hide" id="mcard"><button class="mx" id="mx" aria-label="Chiudi">&times;</button><div class="no" id="mno"></div><h3 id="mtt"></h3><div id="mtx"></div></div>
+ <div class="mzoom"><button id="zin" aria-label="Zoom avanti">+</button><button id="zout" aria-label="Zoom indietro">&minus;</button><button id="zfit" aria-label="Vista intera" class="fit">&#9633;</button></div>
+ <div class="mmini" id="mmini"><img src="img/art_selva_s.jpg" alt=""><div class="vp" id="mvp"></div></div>
+ <div class="mhint" id="mhint">Rotella o pizzica per zoomare, trascina per muoverti, tocca un riquadro per la sua storia</div>
+ <div class="mbar" id="mbar"></div>
+ <div class="mintro" id="mintro"><div class="k">Museo digitale</div><img src="img/selva_def.png" alt="Selva"><p>Da lontano è un decoro, da vicino è un racconto. Esplora il disegno liberamente o seguilo canto per canto.</p><div class="mbtns"><button id="mfree">Esplora</button><button id="mtour">Tour guidato</button></div></div>
+</div></section>
+<section class="page" id="p6"><div class="stage allm">
+ <div class="am-t"><div class="k">Museo digitale</div><h2>Un museo per ogni artwork</h2><p>Ogni disegno di Grossi x Weissestal avrà il suo racconto da esplorare dettaglio per dettaglio, raggiungibile dal QR code nella scatola di ogni pezzo.</p></div>
+ <div class="cards">
+  <div class="card soon"><div class="im"><img src="img/art_vivario_s.jpg" alt="Vivario"><span class="tag">In arrivo</span></div><h4>Vivario</h4><p>Il disegno generale: il Giardino delle delizie e il caos del mondo.</p></div>
+  <div class="card live" data-go="4"><div class="im"><img src="img/art_selva_s.jpg" alt="Selva"><span class="tag">Visita</span></div><h4>Selva</h4><p>Il cuore di Vivario: il rider attraversa la selva a festa finita.</p></div>
+  <div class="card soon"><div class="im"><img src="img/art_piccioni_s.jpg" alt="Piccioni"><span class="tag">In arrivo</span></div><h4>Piccioni</h4></div>
+  <div class="card soon"><div class="im"><img src="img/art_ramage_s.jpg" alt="Ramage"><span class="tag">In arrivo</span></div><h4>Ramage</h4></div>
+  <div class="card soon"><div class="im"><img src="img/art_naturamorta_s.jpg" alt="Natura Morta"><span class="tag">In arrivo</span></div><h4>Natura Morta</h4></div>
+ </div>
+</div></section>
+<section class="page" id="p7"><div class="stage">
+ <div class="rail" id="trail"><div class="titem"><img src="img/tri_1.jpg" alt="Render della sala in Triennale a luci spente con la tavola rotonda, i capi seduti e appesi e i quadri alle pareti"><div class="tcap">La sala</div></div><div class="titem"><img src="img/tri_2.jpg" alt="Render della tavola a fine cena con i capi seduti intorno"><div class="tcap">La tavola</div></div><div class="titem"><img src="img/tri_3.jpg" alt="Dettaglio della tavola vissuta a fine cena con candele, frutta e pezzi Selva"><div class="tcap">La tavola vissuta</div></div><div class="titem"><img src="img/tri_4.jpg" alt="Dettaglio di un posto apparecchiato con il piatto Selva, posate d'argento e cristalli"><div class="tcap">L'apparecchiatura</div></div><div class="titem"><img src="img/tri_5.jpg" alt="Un look Grossi seduto sulla sedia come commensale invisibile"><div class="tcap">I commensali</div></div><div class="titem"><img src="img/tri_6.jpg" alt="La parete con le nature morte in cornice dorata, ognuna con la sua luce"><div class="tcap">I quadri</div></div></div>
+ <div class="tshade"></div>
+ <div class="ttitle">Triennale Milano<span>16-17 Gennaio</span></div>
+ <button class="arrow" id="tprev" style="left:60px" aria-label="Immagine precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <button class="arrow" id="tnext" style="right:60px" aria-label="Immagine successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ <div class="count" id="tcount"></div>
+</div></section>
+<section class="page" id="p8"><div class="stage tri2">
+ <img class="im" src="img/tri_5.jpg" alt="Un look Grossi seduto alla tavola come commensale invisibile">
+ <div class="col">
+  <div class="lab" style="position:static">Presentazione</div>
+  <h2>Triennale</h2>
+  <div class="when">Milano Moda Uomo<br>16-17 Gennaio</div>
+  <p>La presentazione è in partnership con Camera Nazionale della Moda Italiana, in uno spazio che Triennale Milano mette a disposizione gratuitamente.</p>
+  <p>È il momento giusto per massimizzare la visibilità di Grossi e Weissestal insieme: la settimana della moda uomo, in un luogo simbolo del design.</p>
+  <p>Come possibile partner per la press, Attila &amp; Co: una clientela che va oltre la moda, verso design e lifestyle.</p>
+ </div>
+</div></section>
+</div>
+<div id="dots"></div>
+<script>
+var CANTI=[
+{r:"Proemio",t:"Selva",full:1,p:["Il <em>Giardino delle delizie</em> di Bosch, la mattina dopo. Le fiere di Dante dormono tra bottiglie vuote, e l'unico eroe rimasto è un rider che attraversa la selva per consegnare la cena.","Il disegno nasce per la ceramica. Da lontano è un decoro, da vicino è un racconto."]},
+{r:"I",t:"La selva",x:.27,y:.17,s:2.2,p:["La scena è chiusa da una vegetazione fuori scala: gigli, girasoli, funghi, felci. Come in Bosch, la natura è enorme e i corpi sono piccoli.","È la selva oscura del primo canto dell'Inferno, ma piena di fiori e di luce."]},
+{r:"II",t:"Il rider",x:.508,y:.49,s:3.2,p:["Al centro, di spalle, l'unico personaggio sveglio. Cavallo bianco e sulle spalle lo zaino delle consegne <em>Grossi</em>.","È il cavaliere errante del nostro tempo. Non viene a salvare né a giudicare: viene a consegnare la cena."]},
+{r:"III",t:"Il leone",x:.328,y:.537,s:3.4,p:["Nel primo canto Dante trova la strada sbarrata da tre fiere. Il leone è la prima che si incontra entrando nella radura.","Mostra ancora i denti, ma è seduto nell'erba e non si alza."]},
+{r:"IV",t:"La lonza",x:.79,y:.487,s:3.2,p:["La lonza, la fiera dal pelo maculato, è stesa su un ramo con le zampe a penzoloni.","Non sbarra più nessuna strada. Dorme come chi ha fatto tardi."]},
+{r:"V",t:"La giostra ferma",x:.405,y:.46,s:3.2,p:["Nel pannello centrale di Bosch gli uomini girano in tondo in groppa a cavalli e cervi, in una giostra che non finisce mai.","Qui la giostra si è fermata. Un alce e un cervo guardano il rider come si guarda l'ultimo arrivato."]},
+{r:"VI",t:"Il giorno dopo",x:.56,y:.77,s:2.7,p:["Tigri a pancia all'aria, leopardi sfiniti, una bottiglia rovesciata, lattine schiacciate, un mazzo di carte.","Bosch dipinge la festa mentre accade. <em>Selva</em> racconta il dopo."]},
+{r:"VII",t:"La tovaglia",x:.287,y:.708,s:4,p:["Su una tovaglia nell'erba restano gli avanzi della notte, apparecchiati come un pic-nic della domenica.","Il desiderio non è nascosto né esibito: è lasciato in giro, come le briciole."]},
+{r:"VIII",t:"Gli amanti",x:.783,y:.607,s:4,p:["Due scimmie si baciano all'ombra dei gigli.","Nella toile de Jouy del Settecento gli amanti si guardavano da lontano. Qui si toccano."]},
+{r:"IX",t:"Dietro l'albero",x:.606,y:.6,s:4,p:["Più in là due animali si accoppiano sotto lo sguardo di un terzo.","Nessuno si scandalizza. Il desiderio è un fatto naturale, come la fame."]},
+{r:"X",t:"In volo",x:.585,y:.356,s:5,p:["Anche in aria due insetti si tengono stretti mentre volano.","Bisogna avvicinarsi molto per vederli, come quasi tutto in questo disegno."]},
+{r:"XI",t:"Lo spettatore",x:.66,y:.325,s:4,p:["Un panda osserva tutto dall'alto di un albero. È l'unico, con il rider, a non partecipare alla festa.","Forse è il posto di chi guarda il piatto."]},
+{r:"XII",t:"Ai margini",x:.875,y:.8,s:3.2,p:["Ai bordi crescono amanite, felci, ricci spinosi e radici gonfie.","La selva non è solo un luogo, è uno stato alterato."]},
+{r:"Congedo",t:"Blu su bianco",full:1,p:["Tutto è disegnato in un solo blu, la lingua della toile de Jouy e della porcellana.","<em>Selva</em> ne conserva la grazia e cambia gli abitanti. Il rider porta la cena, il piatto la riceve: chi mangia è l'ultimo destinatario della consegna."]}];
+(function(){
+var can=document.getElementById('mcan'),view=document.getElementById('mview'),bar=document.getElementById('mbar'),card=document.getElementById('mcard');
+var mini=document.getElementById('mmini'),vp=document.getElementById('mvp'),hint=document.getElementById('mhint');
+var IX=340,IY=40,IW=1240,IH=1010,r=7256/5906,bw=IW,bh=IW/r;if(bh>IH){bh=IH;bw=IH*r;}var bx=IX+(IW-bw)/2,by=IY+(IH-bh)/2;
+var Z0=1,ZMAX=7,z=1,tx=0,ty=0,anim=null,mode='free',mi=0;
+function clampT(){var w=bw*z,h=bh*z;
+ if(w<=1920){tx=(1920-w)/2-bx*z+ (z===1?0:0);}else{tx=Math.min(-bx*z+40,Math.max(1920-(bx+bw)*z-40,tx));}
+ if(h<=1080){ty=(1080-h)/2-by*z;}else{ty=Math.min(-by*z+40,Math.max(1080-(by+bh)*z-40,ty));}}
+function apply(){can.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';can.style.setProperty('--s',z);
+ view.classList.toggle('near',z>=2.2);
+ var u0=(-tx/z-bx)/bw,v0=(-ty/z-by)/bh,u1=((1920-tx)/z-bx)/bw,v1=((1080-ty)/z-by)/bh;
+ u0=Math.max(0,u0);v0=Math.max(0,v0);u1=Math.min(1,u1);v1=Math.min(1,v1);
+ var mw=mini.clientWidth,mh=mini.clientHeight;vp.style.left=u0*mw+'px';vp.style.top=v0*mh+'px';vp.style.width=(u1-u0)*mw+'px';vp.style.height=(v1-v0)*mh+'px';}
+function set(nz,nx,ny){z=nz;tx=nx;ty=ny;clampT();apply();}
+function home(){var hz=1;var hx=0,hy=0;return [hz,hx,hy];}
+function zoomAt(f,px,py){if(anim)cancelAnimationFrame(anim),anim=null;var nz=Math.max(Z0,Math.min(ZMAX,z*f));set(nz,px-(px-tx)*(nz/z),py-(py-ty)*(nz/z));gone();}
+function fly(nz,nx,ny,dur){if(anim)cancelAnimationFrame(anim);var z0=z,x0=tx,y0=ty,t0=performance.now();dur=dur||1500;
+ (function step(t){var k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  // zoom out a bit mid-flight like a camera move
+  var lz=Math.exp(Math.log(z0)+(Math.log(nz)-Math.log(z0))*e);z=lz;tx=x0+(nx-x0)*e;ty=y0+(ny-y0)*e;apply();
+  if(k<1)anim=requestAnimationFrame(step);else{anim=null;set(nz,nx,ny);}})(t0);}
+function target(c){var s=c.s,px=bx+c.x*bw,py=by+c.y*bh;var nx=1080-px*s,ny=470-py*s;var oz=z,ox=tx,oy=ty;z=s;tx=nx;ty=ny;clampT();var res=[z,tx,ty];z=oz;tx=ox;ty=oy;return res;}
+function flyHome(){var oz=z,ox=tx,oy=ty;z=1;tx=0;ty=0;clampT();var res=[z,tx,ty];z=oz;tx=ox;ty=oy;fly(res[0],res[1],res[2],1200);}
+// spots as labelled boxes
+CANTI.forEach(function(c,i){
+ if(!c.full){var b=document.createElement('button');b.className='mspot';b.style.left=(bx+c.x*bw)+'px';b.style.top=(by+c.y*bh)+'px';
+  b.innerHTML='<span class="n">'+c.r+'</span><span class="t">'+c.t+'</span>';b.setAttribute('aria-label','Canto '+c.r+': '+c.t);
+  b.addEventListener('pointerdown',function(e){e.stopPropagation()});b.onclick=function(e){e.stopPropagation();open(i,true)};can.appendChild(b);}});
+// bar for tour
+var pv=document.createElement('button');pv.className='nav';pv.innerHTML='&larr;';pv.setAttribute('aria-label','Canto precedente');bar.appendChild(pv);
+CANTI.forEach(function(c,i){var t=document.createElement('button');t.className='c';t.textContent=c.full?(i?'⁂':'·'):c.r;t.title=c.t;t.onclick=function(){setMode('tour');open(i,true)};bar.appendChild(t);c.tab=t;});
+var nx=document.createElement('button');nx.className='nav';nx.innerHTML='&rarr;';nx.setAttribute('aria-label','Canto successivo');bar.appendChild(nx);
+pv.onclick=function(){open(mi-1,true)};nx.onclick=function(){open(mi+1,true)};
+function show(c){card.classList.add('hide');setTimeout(function(){document.getElementById('mno').textContent=c.full?c.r:'Canto '+c.r;document.getElementById('mtt').textContent=c.t;
+ document.getElementById('mtx').innerHTML=c.p.map(function(t){return '<p>'+t+'</p>'}).join('');card.classList.remove('hide');},300);}
+function open(i,move){mi=Math.max(0,Math.min(CANTI.length-1,i));var c=CANTI[mi];
+ if(move){if(c.full)flyHome();else{var t=target(c);fly(t[0],t[1],t[2]);}}
+ show(c);CANTI.forEach(function(k,j){k.tab.className='c'+(j===mi?' on':'')});pv.disabled=mi===0;nx.disabled=mi===CANTI.length-1;if(move)gone();}
+function setMode(m){mode=m;[].forEach.call(document.querySelectorAll('#mmode button'),function(b){b.className=b.dataset.m===m?'on':''});
+ view.classList.toggle('tour',m==='tour');bar.classList.toggle('off',m!=='tour');if(m==='free')card.classList.add('hide');}
+[].forEach.call(document.querySelectorAll('#mmode button'),function(b){b.onclick=function(){setMode(b.dataset.m);if(b.dataset.m==='tour')open(mi||0,true);}});
+document.getElementById('mx').onclick=function(){card.classList.add('hide')};
+function gone(){hint.classList.add('gone')}
+// stage coords from client
+function sc(e){var rc=view.getBoundingClientRect(),k=rc.width/1920;return [(e.clientX-rc.left)/k,(e.clientY-rc.top)/k];}
+view.addEventListener('wheel',function(e){e.preventDefault();e.stopPropagation();var p=sc(e);var f=Math.exp(-e.deltaY*(e.ctrlKey?0.012:0.0022));zoomAt(f,p[0],p[1]);},{passive:false});
+var ptrs={},last=null,pinch=null,moved=0;
+view.addEventListener('pointerdown',function(e){view.setPointerCapture(e.pointerId);ptrs[e.pointerId]=sc(e);moved=0;if(anim)cancelAnimationFrame(anim),anim=null;
+ var ks=Object.keys(ptrs);if(ks.length===1){last=ptrs[ks[0]];view.classList.add('drag');}else if(ks.length===2){var a=ptrs[ks[0]],b=ptrs[ks[1]];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};}});
+view.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]=sc(e);var ks=Object.keys(ptrs);
+ if(ks.length===1&&last){var p=ptrs[ks[0]];moved+=Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1]);set(z,tx+p[0]-last[0],ty+p[1]-last[1]);last=p;gone();}
+ else if(ks.length===2&&pinch){var a=ptrs[ks[0]],b=ptrs[ks[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;}});
+function up(e){delete ptrs[e.pointerId];var ks=Object.keys(ptrs);if(ks.length<2)pinch=null;if(ks.length===1)last=ptrs[ks[0]];if(!ks.length){last=null;view.classList.remove('drag');}}
+view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+view.addEventListener('dblclick',function(e){var p=sc(e);var nz=Math.min(ZMAX,z*2.2);var oz=z,ox=tx,oy=ty;z=nz;tx=p[0]-(p[0]-ox)*(nz/oz);ty=p[1]-(p[1]-oy)*(nz/oz);clampT();var T=[z,tx,ty];z=oz;tx=ox;ty=oy;fly(T[0],T[1],T[2],700);gone();});
+document.getElementById('zin').onclick=function(){var oz=z,ox=tx,oy=ty,nz=Math.min(ZMAX,z*1.8);z=nz;tx=960-(960-ox)*(nz/oz);ty=540-(540-oy)*(nz/oz);clampT();var T=[z,tx,ty];z=oz;tx=ox;ty=oy;fly(T[0],T[1],T[2],600);gone();};
+document.getElementById('zout').onclick=function(){var oz=z,ox=tx,oy=ty,nz=Math.max(Z0,z/1.8);z=nz;tx=960-(960-ox)*(nz/oz);ty=540-(540-oy)*(nz/oz);clampT();var T=[z,tx,ty];z=oz;tx=ox;ty=oy;fly(T[0],T[1],T[2],600);};
+document.getElementById('zfit').onclick=flyHome;
+mini.addEventListener('click',function(e){var rc=mini.getBoundingClientRect(),u=(e.clientX-rc.left)/rc.width,v=(e.clientY-rc.top)/rc.height;var nz=Math.max(z,2.5);
+ var oz=z,ox=tx,oy=ty;z=nz;tx=960-(bx+u*bw)*nz;ty=540-(by+v*bh)*nz;clampT();var T=[z,tx,ty];z=oz;tx=ox;ty=oy;fly(T[0],T[1],T[2],900);});
+window.museoNav=function(d){if(mode!=='tour'){setMode('tour');}open(mi+d,true)};
+document.getElementById('mfree').onclick=function(){document.getElementById('mintro').classList.add('gone');setMode('free');};
+document.getElementById('mtour').onclick=function(){document.getElementById('mintro').classList.add('gone');setMode('tour');open(0,true);};
+set(1,0,0);setMode('free');open(0,false);card.classList.add('hide');
+addEventListener('resize',apply);
+})();
+</script>
+<script>
+var works=[["K","I"],["D","II"],["G","III"],["H","IV"],["O","V"],["J","VI"],["P","VII"]];
+var rail=document.getElementById('rail'),deck=document.getElementById('deck');
+works.forEach(function(w){var d=document.createElement('div');d.className='item';
+ d.innerHTML='<div class="frame"><img class="pic" src="img/nm_'+w[0]+'.jpg" alt="Natura Morta '+w[1]+'"><div class="shadow"></div><img class="gilt" src="img/frame.webp" alt=""></div><div class="plaque">Natura Morta '+w[1]+'</div>';rail.appendChild(d);});
+var idx=0,prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+function show(i,smooth){idx=Math.max(0,Math.min(works.length-1,i));rail.scrollTo({left:idx*1920,behavior:smooth===false?'auto':'smooth'});upd();}
+function upd(){prev.disabled=idx===0;next.disabled=idx===works.length-1;count.textContent=(idx+1)+' / '+works.length;}
+rail.addEventListener('scroll',function(){var i=Math.round(rail.scrollLeft/1920);if(i!==idx){idx=i;upd();}});
+prev.onclick=function(){show(idx-1)};next.onclick=function(){show(idx+1)};upd();
+var trail=document.getElementById('trail'),tidx=0,tp=document.getElementById('tprev'),tn=document.getElementById('tnext'),tc=document.getElementById('tcount');
+function tshow(i){tidx=Math.max(0,Math.min(5,i));trail.scrollTo({left:tidx*1920,behavior:'smooth'});tupd();}
+function tupd(){tp.disabled=tidx===0;tn.disabled=tidx===5;tc.textContent=(tidx+1)+' / 6';}
+trail.addEventListener('scroll',function(){var i=Math.round(trail.scrollLeft/1920);if(i!==tidx){tidx=i;tupd();}});
+tp.onclick=function(){tshow(tidx-1)};tn.onclick=function(){tshow(tidx+1)};tupd();
+var pages=[].slice.call(document.querySelectorAll('.page')),dots=document.getElementById('dots'),cur=0;
+pages.forEach(function(p,i){var b=document.createElement('button');b.setAttribute('aria-label','Pagina '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b);});
+function go(i){i=Math.max(0,Math.min(pages.length-1,i));pages[i].scrollIntoView({behavior:'smooth'});}
+function mark(){cur=Math.round(deck.scrollTop/deck.clientHeight);[].forEach.call(dots.children,function(b,i){b.className=i===cur?'on':''});}
+deck.addEventListener('scroll',mark);mark();
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){go(+b.dataset.go)}});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'){if(cur===6)tshow(tidx+1);else if(cur===4)museoNav(1);else if(cur===2)show(idx+1);else go(cur+1);e.preventDefault();}
+ else if(e.key==='ArrowLeft'){if(cur===6&&tidx>0)tshow(tidx-1);else if(cur===4)museoNav(-1);else if(cur===2&&idx>0)show(idx-1);else go(cur-1);e.preventDefault();}
+ else if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){go(cur+1);e.preventDefault();}
+ else if(e.key==='ArrowUp'||e.key==='PageUp'){go(cur-1);e.preventDefault();}});
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);[].forEach.call(document.querySelectorAll('.stage'),function(st){st.style.transform='scale('+s+') translate(-50%,-50%)';});}
+addEventListener('resize',fit);fit();
+</script></body></html>
